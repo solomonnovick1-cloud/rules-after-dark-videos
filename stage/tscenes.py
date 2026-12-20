@@ -530,13 +530,15 @@ def T3(k):
 FR = {1: T1, 2: T2, 3: T3}
 
 
-def end_card(img, k, big, sub, label="FOLLOW"):
+def end_card(img, k, big, sub, label="FOLLOW", extra=None):
     dark = Image.blend(img, Image.new("RGB", (W, H), (0, 0, 0)), 0.9 * k)
     d = ImageDraw.Draw(dark, "RGBA")
     a = int(255 * k)
     wh = (240, 240, 248, a)
     d.text((W / 2, 700), big, font=font(F_CAP, 150 if len(big) < 14 else 112), fill=(90, 230, 150, a), anchor="mm")
     d.text((W / 2, 860), sub, font=font(F_HUD, 48), fill=(255, 210, 90, a), anchor="mm")
+    if extra:
+        d.text((W / 2, 940), extra, font=font(F_HUD, 46), fill=(255, 130, 180, a), anchor="mm")
     d.rounded_rectangle([170, 1010, 910, 1120], radius=55, outline=wh, width=5)
     d.text((W / 2, 1065), label + " TO BUILD MY BASE", font=font(F_HUD, 38), fill=wh, anchor="mm")
     return dark

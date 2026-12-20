@@ -10,6 +10,10 @@ import scenes as sc
 import build as B
 import pacing as P
 import tscenes as TS
+VAR = os.environ.get("VARIANT")
+TSV = None
+if VAR:
+    import t3v as TSV
 
 DURS = {int(k): v for k, v in json.load(open(f"/home/claude/work/vot{N}/durs.json")).items()}
 FADE = 0.0
@@ -23,6 +27,7 @@ SCENES = [dict(k=k, dur=d, lines=[(o, DURS[i], txt) for o, i, txt in ls]) for k,
 SD = {s["k"]: s for s in SCENES}
 TS.SD_LINES = {s["k"]: s["lines"] for s in SCENES}
 SHAKES = TS.shakes()
+EXTRA = "+ 10 LIKES = $1 TOO" if N == 3 else None
 ZOOM = {k: 0.03 for k in SD}
 
 
@@ -41,7 +46,7 @@ def render_frame(sdef, getter, chunks, t):
     if k == LAST and t > END_AT:
         q = min(1, (t - END_AT) / 0.6)
         img = Image.blend(img, Image.new("RGB", (W, H), (0, 0, 0)), 0.95 * q)
-        img = TS.end_card(img, q, C_["END_BIG"], C_["END_SUB"], "COMMENT" if N == 3 else "FOLLOW")
+        img = TS.end_card(img, q, C_["END_BIG"], C_["END_SUB"], "COMMENT" if N == 3 else "FOLLOW", EXTRA)
     else:
         for ch in chunks:
             if ch["t0"] <= t < ch["t1"]:
@@ -58,14 +63,14 @@ def render_frame(sdef, getter, chunks, t):
 
 def run(k, only=None):
     sdef = SD[k]
-    getter = TS.frame_fn(N, k)
+    getter = TSV.frame_fn(VAR, k) if VAR else TS.frame_fn(N, k)
     chunks = B.words_timing(sdef["lines"])
     n = int(round(sdef["dur"] * FPS))
     if only is not None:
         for t in only:
-            render_frame(sdef, getter, chunks, t).save(f"/home/claude/work/tprev{N}_{k}_{t:.1f}.png")
+            render_frame(sdef, getter, chunks, t).save(f"/home/claude/work/tprev{N}{VAR or ''}_{k}_{t:.1f}.png")
         return
-    d = f"/home/claude/work/scenes_t{N}"
+    d = f"/home/claude/work/scenes_t{N}{VAR or ''}"
     os.makedirs(d, exist_ok=True)
     tmp, out = f"{d}/{k}.tmp.mp4", f"{d}/{k}.mp4"
     p = subprocess.Popen(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",

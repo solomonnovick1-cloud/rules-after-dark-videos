@@ -152,7 +152,7 @@ def music_pad():
     return m
 
 
-MUS = dict(tick=music_tick, drums=music_drums, pad=music_pad)[C_["MUSIC"]]()
+MUS = dict(tick=music_tick, drums=music_drums, pad=music_pad)[os.environ.get("MUSIC") or C_["MUSIC"]]()
 # riser into the end card and a warm hit on it
 u = np.clip((t - (END - 1.4)) / 1.4, 0, 1)
 MUS += np.sin(2 * np.pi * np.cumsum(140 + 600 * u ** 2) / SR) * 0.07 * u ** 2 * (t < END) + LP4 * 0.12 * u ** 2 * (t < END)
@@ -175,7 +175,7 @@ bed *= np.clip(t / 0.25, 0, 1) * np.clip((T - t) / 0.7, 0, 1)
 final = voice * 0.85 + bed * 0.62 * duck
 final = np.tanh(final * 1.1) / np.tanh(1.1)
 final = final / np.abs(final).max() * 0.9
-out = f"/home/claude/work/trial{N}_audio.wav"
+out = f"/home/claude/work/trial{N}{os.environ.get('VARIANT') or ''}_audio.wav"
 with wave.open(out, "wb") as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((final * 32767).astype("<i2").tobytes())
 print("ok", out, round(len(final) / SR, 2))
