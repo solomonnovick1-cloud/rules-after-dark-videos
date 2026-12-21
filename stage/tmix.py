@@ -165,7 +165,7 @@ bed = mus * 0.9 + fx * 0.8
 voice = np.zeros(n)
 for k, d, ls in tep.EP:
     for off, lid, txt in ls:
-        y = np.load(f"/home/claude/work/vot{N}/v{lid:02d}.npy")
+        y = np.load(f"/home/claude/work/{os.environ.get('VO') or 'vot'+str(N)}/v{lid:02d}.npy")
         i0 = int((S[k] + off + (0.2 if lid == 12 else 0.0)) * SR)
         voice[i0:i0 + len(y)] += y[: n - i0]
 voice = voice / np.abs(voice).max() * 0.92

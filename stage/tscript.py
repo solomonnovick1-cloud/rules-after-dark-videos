@@ -99,6 +99,9 @@ TR[3] = dict(
           "s5": [("watchtower", "up")], "s6": [("gate", "up")], "s7": [("only", "down")], "s8": [("groans", "growl")], "s9": [("fence", "crack")],
           "s10": [("dollar", "coin"), ("life", "boom")], "s11": [("comment", "up")]},
     MUSIC="pad", END_BIG="COMMENT 1 OR 2", END_SUB="FOLLOW = $1 FOR THE BUILD", OPT="Watchtower|Steel gate")
+import os as _os
+if _os.environ.get("BLAKE"):
+    TR[3]["LINES"].update({4: "I have wood, steel, and one worker. Just me, all alone.", 7: "But fifty dollars buys only one of them. Choose carefully.", 9: "Their hands are already on the fence, shaking it hard."})
 for n in TR:
     c = TR[n]
     c["GROUPS"] = [("s%d" % i, [i]) for i in range(1, 12)]

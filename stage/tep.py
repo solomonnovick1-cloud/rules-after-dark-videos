@@ -14,8 +14,10 @@ VAR = os.environ.get("VARIANT")
 TSV = None
 if VAR:
     import t3v as TSV
+    if VAR in 'DEF':
+        import t3w as TSV
 
-DURS = {int(k): v for k, v in json.load(open(f"/home/claude/work/vot{N}/durs.json")).items()}
+DURS = {int(k): v for k, v in json.load(open(f"/home/claude/work/{os.environ.get('VO') or 'vot'+str(N)}/durs.json")).items()}
 FADE = 0.0
 CAP_BASE = 1565
 EP, START, TOTAL, END_AT = P.layout(C_["SCRIPT"], DURS, total=40.0, vote_id=C_["VOTE_ID"], vote_on=True, vote_text=C_["VOTE_TEXT"])

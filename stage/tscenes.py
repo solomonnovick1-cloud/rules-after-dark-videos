@@ -36,7 +36,8 @@ def tw(k, word, nth=0):
     if not ls:
         return 0.5
     ws = [w.strip(".,?!:;'").lower() for w in ls[0][2].split()]
-    idx = [i for i, w in enumerate(ws) if w == word.lower()]
+    word = word.strip(".,?!:;'").lower()
+    idx = [i for i, w in enumerate(ws) if w == word]
     if len(idx) <= nth:
         return W_(k, 0)[0][0]
     return W_(k, 0)[idx[nth]][0]
