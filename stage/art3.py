@@ -203,6 +203,9 @@ def paperize(arr, border=10):
 
 def build_sprites(mode):
     """render every sprite of one look; returns dict name -> BGRA array"""
+    if mode == "K":
+        import art3k
+        return art3k.build_sprites()
     sp = {}
     for pose in (0, 1):
         sp[f"worker{pose}"] = (worker_svg(mode, pose), 540, 580)
@@ -290,6 +293,9 @@ def bg_svg(mode, GY):
 
 
 def build_bg(mode, GY):
+    if mode == "K":
+        import art3k
+        return art3k.build_bg(GY)
     render(bg_svg(mode, GY), 1080, 1920, f"{mode}_bg")
     a = load(f"{mode}_bg")
     return a[..., :3].copy()

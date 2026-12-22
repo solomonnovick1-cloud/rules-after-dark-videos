@@ -7,7 +7,7 @@ import t3v, art3
 from t3v import *   # W, H, ftext, glow, TB, lerp, Style, ...
 
 GYX = 1360
-LOOK = {"G": "G", "H": "C", "J": "P"}
+LOOK = {"G": "G", "H": "C", "J": "P", "K": "K"}
 _CACHE = {}
 
 
@@ -207,8 +207,24 @@ class StyleJ(Look):
             roi[:] = ((roi.astype(np.uint16) * (255 - a * k).astype(np.uint16) + np.array([232, 220, 200], np.uint16) * (a * k).astype(np.uint16)) // 255).astype(np.uint8)
 
 
-t3v.STY.update({"G": StyleG(), "H": StyleH(), "J": StyleJ()})
-for _v in "GHJ":
+class StyleK(Look):
+    v = "K"; shadow = "ground"; clockcol = (255, 255, 255)
+    cardfill = (20, 28, 70); cardcol = (90, 200, 255); thick = 7; txt = (255, 255, 255); numcol = (255, 190, 60)
+    stroke = 7
+
+    def extras(self, dst, t, p, mode):
+        if "blk" not in TB._k:
+            rng = random.Random(8)
+            TB._k["blk"] = [(rng.uniform(0, W), rng.uniform(640, 1300), rng.uniform(0, 6.28), rng.choice([10, 14, 18]), rng.choice([(255, 200, 70), (90, 220, 120), (255, 110, 90), (255, 255, 255)])) for _ in range(22)]
+        for (x, y, ph, sz, col) in TB._k["blk"]:
+            xx = x + 30 * math.sin(t * 0.6 + ph); yy = y + 26 * math.sin(t * 0.8 + ph * 2)
+            c = (col[2], col[1], col[0])
+            cv2.rectangle(dst, (int(xx), int(yy)), (int(xx + sz), int(yy + sz)), c, -1)
+            cv2.rectangle(dst, (int(xx), int(yy)), (int(xx + sz), int(yy + sz)), (40, 20, 20), 2)
+
+
+t3v.STY.update({"G": StyleG(), "H": StyleH(), "J": StyleJ(), "K": StyleK()})
+for _v in "GHJK":
     t3v.STY[_v].v = _v
     t3v.FRV[_v] = t3v.build(_v)
 frame_fn = t3v.frame_fn

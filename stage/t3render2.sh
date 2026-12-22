@@ -4,7 +4,7 @@ cd /home/claude/work
 export BLAKE=1 VO=vot3b TRIAL=3
 V=$1
 seq 1 11 | sed 's/^/s/' | xargs -P 2 -I{} env VARIANT=$V python3 tep.py {}
-case $V in D) M=tick; NM=pixel-8bit;; E) M=drums; NM=block-world;; F) M=pad; NM=toy-army-men;; G) M=drums; NM=glossy-game;; H) M=tick; NM=comic-book;; J) M=pad; NM=paper-cut;; esac
+case $V in D) M=tick; NM=pixel-8bit;; E) M=drums; NM=block-world;; F) M=pad; NM=toy-army-men;; G) M=drums; NM=glossy-game;; H) M=tick; NM=comic-book;; J) M=pad; NM=paper-cut;; K) M=drums; NM=blocky-avatars;; esac
 VARIANT=$V MUSIC=$M python3 tmix.py
 mkdir -p out /tmp/claude-0
 for i in $(seq 1 11); do echo "file 'scenes_t3$V/s$i.mp4'"; done > list_t3$V.txt

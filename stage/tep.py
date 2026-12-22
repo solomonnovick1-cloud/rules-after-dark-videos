@@ -16,7 +16,7 @@ if VAR:
     import t3v as TSV
     if VAR in 'DEF':
         import t3w as TSV
-    if VAR in 'GHJ':
+    if VAR in 'GHJK':
         import t3x as TSV
 
 DURS = {int(k): v for k, v in json.load(open(f"/home/claude/work/{os.environ.get('VO') or 'vot'+str(N)}/durs.json")).items()}
